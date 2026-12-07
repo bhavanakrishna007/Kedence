@@ -1,0 +1,355 @@
+.about-section {
+    padding: 40px 7% 75px;
+    color: var(--text);
+}
+
+.about-heading {
+    margin-bottom: 28px;
+}
+
+.about-heading h2 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.about-heading .section-description {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+.about-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.accordion-item {
+    width: 100%;
+
+    background: rgba(255, 255, 255, 0.55);
+
+    border: 1px solid #E5DCE5;
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.accordion-item:hover {
+    border-color: #CDB5D8;
+}
+
+.accordion-item.expanded {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: #CDB5D8;
+}
+
+.accordion-trigger {
+    width: 100%;
+    min-height: 68px;
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 20px 24px;
+
+    background: transparent;
+    border: none;
+
+    color: var(--text);
+
+    text-align: left;
+    font-family: inherit;
+
+    cursor: pointer;
+}
+
+.accordion-trigger:hover {
+    background: rgba(216, 185, 227, 0.08);
+}
+
+.accordion-trigger:focus-visible {
+    outline: 2px solid #A98AC7;
+    outline-offset: -4px;
+    border-radius: 12px;
+}
+
+.accordion-number {
+    flex-shrink: 0;
+
+    min-width: 24px;
+
+    color: #9985A6;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.accordion-title {
+    flex: 1;
+
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.accordion-icon {
+    position: relative;
+
+    flex-shrink: 0;
+
+    width: 18px;
+    height: 18px;
+
+    color: var(--secondary-text);
+}
+
+.accordion-icon::before,
+.accordion-icon::after {
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 12px;
+    height: 1.5px;
+
+    border-radius: 2px;
+
+    background: currentColor;
+
+    transition:
+        transform 0.25s ease,
+        opacity 0.25s ease;
+}
+
+.accordion-icon::before {
+    transform: translate(-50%, -50%);
+}
+
+.accordion-icon::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.accordion-item.expanded .accordion-icon::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+    opacity: 0;
+}
+
+.accordion-content {
+    display: grid;
+
+    grid-template-rows: 0fr;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        grid-template-rows 0.3s ease,
+        opacity 0.25s ease,
+        visibility 0s linear 0.3s;
+}
+
+.accordion-item.expanded .accordion-content {
+    grid-template-rows: 1fr;
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        grid-template-rows 0.3s ease,
+        opacity 0.25s ease,
+        visibility 0s;
+}
+
+.accordion-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.accordion-inner p {
+    margin: 0 24px 0 68px;
+
+    padding: 17px 0 22px;
+
+    border-top: 1px solid #E9DFE7;
+
+    color: var(--secondary-text);
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+.app-footer {
+    padding: 32px 7% 20px;
+
+    background: var(--background);
+
+    border-top: 1px solid #E5DCE5;
+
+    color: var(--text);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 24px;
+
+    padding-bottom: 28px;
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-logo {
+    color: var(--text);
+
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+
+    text-decoration: none;
+}
+
+.footer-logo:hover {
+    color: #9876AD;
+}
+
+.footer-tagline {
+    color: var(--secondary-text);
+
+    font-size: 13px;
+}
+
+.footer-information {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    gap: 8px;
+}
+
+.footer-version {
+    color: var(--text);
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.footer-credit {
+    color: var(--secondary-text);
+
+    font-size: 12px;
+}
+
+.footer-bottom {
+    padding-top: 20px;
+
+    border-top: 1px solid #E5DCE5;
+
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: var(--secondary-text);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+
+    .about-section {
+        padding: 30px 7% 55px;
+    }
+
+    .about-heading h2 {
+        font-size: 25px;
+    }
+
+    .accordion-trigger {
+        gap: 14px;
+
+        padding: 18px 20px;
+    }
+
+    .accordion-inner p {
+        margin-left: 58px;
+        margin-right: 20px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .accordion-trigger {
+        min-height: 60px;
+
+        padding: 16px;
+
+        gap: 12px;
+    }
+
+    .accordion-number {
+        min-width: 20px;
+
+        font-size: 12px;
+    }
+
+    .accordion-title {
+        font-size: 14px;
+    }
+
+    .accordion-inner p {
+        margin-left: 16px;
+        margin-right: 16px;
+
+        font-size: 13px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .footer-information {
+        align-items: flex-start;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .accordion-item,
+    .accordion-trigger,
+    .accordion-icon::before,
+    .accordion-icon::after,
+    .accordion-content {
+        transition: none;
+    }
+
+}

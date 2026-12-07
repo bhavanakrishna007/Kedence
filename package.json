@@ -1,0 +1,66 @@
+{
+  "name": "cat-study-companion",
+  "productName": "Kedence",
+  "version": "1.0.1",
+  "description": "Your little study companion. Find your rhythm.",
+  "main": "branding-main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "keywords": [
+    "kedence",
+    "study-companion",
+    "pomodoro",
+    "stopwatch",
+    "productivity",
+    "desktop-pet",
+    "cat"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.kedence.desktop",
+    "productName": "Kedence",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "*.js",
+      "*.html",
+      "*.css",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/kedence.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Kedence",
+      "installerIcon": "assets/kedence.ico",
+      "uninstallerIcon": "assets/kedence.ico",
+      "artifactName": "Kedence-Setup-${version}.${ext}",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

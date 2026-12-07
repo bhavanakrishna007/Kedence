@@ -1,0 +1,631 @@
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 28px;
+}
+
+.navbar .logo {
+    margin-right: auto;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-left: auto;
+    gap: 30px;
+}
+
+.theme-toggle {
+    width: 36px;
+    height: 36px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    background: transparent;
+
+    border: 1px solid #D8B9E3;
+    border-radius: 10px;
+
+    color: var(--text);
+
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background: var(--light-lavender);
+}
+
+.theme-toggle svg {
+    pointer-events: none;
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid #A98AC7;
+    outline-offset: 3px;
+}
+
+:root[data-theme="dark"] {
+
+    color-scheme: dark;
+
+    --background: #19171E;
+    --lavender: #BCA0D0;
+    --light-lavender: #292431;
+    --pink: #403044;
+
+    --text: #E8DFED;
+    --secondary-text: #BAABCA;
+
+    --dark-panel: #25212D;
+    --dark-input: #302A38;
+    --dark-border: #443B50;
+    --dark-hover: #3D3449;
+    --dark-accent: #695579;
+
+    --dark-success: #C5B4DF;
+
+    --dark-lavender: #352C40;
+    --dark-blue: #2D354B;
+    --dark-mauve: #403044;
+    --dark-indigo: #332D48;
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+    background: var(--background);
+    color: var(--text);
+}
+
+html[data-theme="dark"] button,
+html[data-theme="dark"] input,
+html[data-theme="dark"] select {
+    color: var(--text);
+}
+
+html[data-theme="dark"] ::selection {
+    background: #695579;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: #4C4059;
+    border: 2px solid var(--background);
+    border-radius: 10px;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+    background: #695579;
+}
+
+html[data-theme="dark"] .navbar {
+    background: var(--background);
+    border-bottom-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .logo {
+    color: var(--text);
+}
+
+html[data-theme="dark"] nav a {
+    color: var(--secondary-text);
+}
+
+html[data-theme="dark"] nav a:hover,
+html[data-theme="dark"] nav a.active {
+    color: var(--text);
+}
+
+html[data-theme="dark"] .theme-toggle {
+    background: var(--dark-panel);
+    border-color: var(--dark-border);
+    color: var(--lavender);
+}
+
+html[data-theme="dark"] .theme-toggle:hover {
+    background: var(--dark-hover);
+}
+
+html[data-theme="dark"] .hero {
+    background: var(--light-lavender);
+}
+
+html[data-theme="dark"] .hero h1,
+html[data-theme="dark"] .main-cat-name,
+html[data-theme="dark"] #timer {
+    color: var(--text);
+}
+
+html[data-theme="dark"] .subtitle,
+html[data-theme="dark"] #message,
+html[data-theme="dark"] #sessionCount,
+html[data-theme="dark"] #stopwatchDescription {
+    color: var(--secondary-text);
+}
+
+html[data-theme="dark"] .timer-modes {
+    background: #36303F;
+}
+
+html[data-theme="dark"] .mode-btn {
+    color: var(--secondary-text);
+}
+
+html[data-theme="dark"] .mode-btn.active {
+    background: var(--dark-accent);
+    color: #F5EDF9;
+}
+
+html[data-theme="dark"] .mode-btn:hover:not(:disabled) {
+    background: #4A3D58;
+    color: var(--text);
+}
+
+html[data-theme="dark"] #sessionStatus {
+    background: #36303F;
+    color: var(--secondary-text);
+}
+
+html[data-theme="dark"] .setting-field input {
+    background: var(--dark-input);
+    border-color: #554861;
+    color: var(--text);
+}
+
+html[data-theme="dark"] .setting-field label,
+html[data-theme="dark"] .checkbox-setting {
+    color: var(--secondary-text);
+}
+
+html[data-theme="dark"] .checkbox-setting input {
+    accent-color: var(--lavender);
+}
+
+html[data-theme="dark"] #startBtn {
+    background: var(--lavender);
+    border-color: var(--lavender);
+    color: #302439;
+}
+
+html[data-theme="dark"] #resetBtn {
+    background: transparent;
+    border-color: var(--lavender);
+    color: var(--text);
+}
+
+html[data-theme="dark"] #resetBtn:hover:not(:disabled) {
+    background: var(--dark-hover);
+}
+
+html[data-theme="dark"] #finishBtn {
+    background: var(--dark-blue);
+    border-color: #65769B;
+    color: #D7E1F5;
+}
+
+html[data-theme="dark"] #desktopBtn {
+    color: var(--secondary-text);
+}
+
+html[data-theme="dark"] #desktopBtn:hover {
+    color: var(--text);
+}
+
+
+html[data-theme="dark"] .collection-card {
+    color: var(--text);
+}
+
+html[data-theme="dark"] .collection-card.pixel {
+    background: var(--dark-indigo);
+}
+
+html[data-theme="dark"] .collection-card.sticker {
+    background: var(--dark-blue);
+}
+
+html[data-theme="dark"] .collection-card.kawaii {
+    background: var(--dark-mauve);
+}
+
+html[data-theme="dark"] .collection-card p {
+    color: var(--secondary-text);
+}
+
+html[data-theme="dark"] .collection-card small {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+}
+
+html[data-theme="dark"] .collection-card.selected {
+    border-color: var(--lavender);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+html[data-theme="dark"] .collection-card.selected::after {
+    color: #D9BDEB;
+}
+
+
+html[data-theme="dark"] .package-modal {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="dark"] .package-content {
+    background: var(--dark-panel);
+    color: var(--text);
+}
+
+html[data-theme="dark"] #closePackage {
+    background: var(--dark-hover);
+    color: var(--text);
+}
+
+html[data-theme="dark"] .cat-option {
+    background: var(--dark-input);
+    color: var(--text);
+}
+
+html[data-theme="dark"] .cat-option:hover,
+html[data-theme="dark"] .cat-option.selected {
+    background: var(--dark-hover);
+    border-color: var(--lavender);
+}
+
+
+html[data-theme="dark"] .today-card {
+    background: var(--dark-lavender);
+}
+
+html[data-theme="dark"] .week-card {
+    background: var(--dark-blue);
+}
+
+html[data-theme="dark"] .sessions-card {
+    background: var(--dark-mauve);
+}
+
+html[data-theme="dark"] .total-card {
+    background: var(--dark-indigo);
+}
+
+html[data-theme="dark"] .stat-icon {
+    color: var(--lavender);
+}
+
+html[data-theme="dark"] .stat-card h3 {
+    color: var(--text);
+}
+
+html[data-theme="dark"] .stat-card p {
+    color: var(--secondary-text);
+}
+
+
+html[data-theme="dark"] .progress-panel {
+    background: var(--dark-panel);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .panel-header h3 {
+    color: var(--text);
+}
+
+html[data-theme="dark"] .chart-filters {
+    background: var(--dark-input);
+}
+
+html[data-theme="dark"] .chart-filter {
+    color: var(--secondary-text);
+}
+
+html[data-theme="dark"] .chart-filter.active {
+    background: var(--dark-accent);
+    color: var(--text);
+}
+
+html[data-theme="dark"] .chart-grid-line {
+    stroke: #443B50;
+}
+
+html[data-theme="dark"] .chart-axis-label {
+    fill: var(--secondary-text);
+}
+
+html[data-theme="dark"] .chart-bar {
+    fill: #8E76A6;
+}
+
+html[data-theme="dark"] .chart-bar:hover,
+html[data-theme="dark"] .chart-bar.today {
+    fill: #C7A9DE;
+}
+
+html[data-theme="dark"] .chart-line {
+    stroke: #BCA0D0;
+}
+
+html[data-theme="dark"] .chart-point {
+    fill: #BCA0D0;
+    stroke: var(--dark-panel);
+}
+
+html[data-theme="dark"] .donut-center {
+    background: var(--dark-panel);
+}
+
+html[data-theme="dark"] .donut-center strong {
+    color: var(--text);
+}
+
+html[data-theme="dark"] #modeDonut:not([style]),
+html[data-theme="dark"] #modeDonut[style*="238, 231, 239"],
+html[data-theme="dark"] #modeDonut[style*="#EEE7EF"],
+html[data-theme="dark"] #modeDonut[style*="#eee7ef"] {
+    background: #443B50 !important;
+}
+
+html[data-theme="dark"] .legend-row {
+    color: var(--text);
+}
+
+html[data-theme="dark"] .history-row {
+    border-bottom-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .history-icon.pomodoro {
+    background: var(--dark-lavender);
+    color: #D8B9E3;
+}
+
+html[data-theme="dark"] .history-icon.stopwatch {
+    background: var(--dark-blue);
+    color: #B4C5E9;
+}
+
+html[data-theme="dark"] .history-icon.custom {
+    background: var(--dark-mauve);
+    color: #E4BBD9;
+}
+
+html[data-theme="dark"] .history-status.completed {
+    color: var(--dark-success);
+}
+
+html[data-theme="dark"] .history-button {
+    background: var(--dark-input);
+    color: var(--text);
+}
+
+html[data-theme="dark"] .history-button:hover {
+    background: var(--dark-hover);
+}
+
+
+/* =====================================
+   SETTINGS
+===================================== */
+
+html[data-theme="dark"] .settings-panel {
+    background: var(--dark-panel);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .settings-preview {
+    background: var(--light-lavender);
+}
+
+html[data-theme="dark"] .preference-row {
+    border-bottom-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .preference-input,
+html[data-theme="dark"] .preference-select {
+    background: var(--dark-input);
+    border-color: #554861;
+    color: var(--text);
+}
+
+html[data-theme="dark"] .preference-input::placeholder {
+    color: #9F8DAE;
+}
+
+html[data-theme="dark"] .preference-select option {
+    background: var(--dark-input);
+    color: var(--text);
+}
+
+html[data-theme="dark"] .preference-switch {
+    background: #51485C;
+}
+
+html[data-theme="dark"] .preference-switch:checked {
+    background: #9C7CB7;
+}
+
+html[data-theme="dark"] .preference-switch::before {
+    background: #F5EDF9;
+}
+
+html[data-theme="dark"] #restorePreferences {
+    background: transparent;
+    border-color: #695579;
+    color: var(--text);
+}
+
+html[data-theme="dark"] #restorePreferences:hover {
+    background: var(--dark-hover);
+}
+
+html[data-theme="dark"] #settingsStatus {
+    color: var(--dark-success);
+}
+
+
+/* =====================================
+   DESKTOP APPEARANCE SETTINGS
+===================================== */
+
+html[data-theme="dark"] .appearance-preview {
+    background: var(--light-lavender);
+}
+
+html[data-theme="dark"] #appearanceTimer {
+    color: var(--text);
+}
+
+html[data-theme="dark"] #appearanceMessage {
+    color: var(--secondary-text);
+}
+
+html[data-theme="dark"] #companionOpacity {
+    accent-color: var(--lavender);
+}
+
+html[data-theme="dark"] #restoreAppearance {
+    background: transparent;
+    border-color: #695579;
+    color: var(--text);
+}
+
+html[data-theme="dark"] #restoreAppearance:hover {
+    background: var(--dark-hover);
+}
+
+html[data-theme="dark"] #appearanceStatus {
+    color: var(--secondary-text);
+}
+
+
+/* =====================================
+   ABOUT AND HOW TO USE
+===================================== */
+
+html[data-theme="dark"] .accordion-item {
+    background: var(--dark-panel);
+    border-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .accordion-item:hover {
+    border-color: #695579;
+}
+
+html[data-theme="dark"] .accordion-item.expanded {
+    background: var(--light-lavender);
+    border-color: #695579;
+}
+
+html[data-theme="dark"] .accordion-trigger {
+    color: var(--text);
+}
+
+html[data-theme="dark"] .accordion-trigger:hover {
+    background: rgba(188, 160, 208, 0.06);
+}
+
+html[data-theme="dark"] .accordion-number {
+    color: #BCA0D0;
+}
+
+html[data-theme="dark"] .accordion-icon {
+    color: var(--secondary-text);
+}
+
+html[data-theme="dark"] .accordion-inner p {
+    border-top-color: var(--dark-border);
+    color: var(--secondary-text);
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+html[data-theme="dark"] .app-footer {
+    background: var(--background);
+    border-top-color: var(--dark-border);
+    color: var(--text);
+}
+
+html[data-theme="dark"] .footer-bottom {
+    border-top-color: var(--dark-border);
+}
+
+html[data-theme="dark"] .footer-logo {
+    color: var(--text);
+}
+
+html[data-theme="dark"] .footer-logo:hover {
+    color: var(--lavender);
+}
+
+
+@media (max-width: 900px) {
+
+    .navbar {
+        gap: 20px;
+    }
+
+    .navbar nav {
+        gap: 20px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .navbar nav {
+        margin-left: auto;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navbar nav a {
+        font-size: 13px;
+    }
+
+    .theme-toggle {
+        position: static;
+        width: 34px;
+        height: 34px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .navbar {
+        gap: 12px;
+    }
+
+    .navbar nav {
+        gap: 12px;
+    }
+
+    .navbar nav a {
+        font-size: 12px;
+    }
+
+}

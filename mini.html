@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mochi Mini</title>
+
+    <link rel="stylesheet" href="mini.css">
+
+</head>
+
+<body>
+
+    <div class="companion" id="companion">
+
+        <img
+            src="assets/cat-sticker.png"
+            id="miniCat"
+            class="mini-cat"
+            alt="Study companion"
+            draggable="false">
+
+        <!-- CUSTOM CAT NAME -->
+
+        <div id="miniCatName"></div>
+
+        <!-- TIMER -->
+
+        <div id="miniTimer">25:00</div>
+
+        <!-- MOTIVATIONAL MESSAGE -->
+
+        <p id="miniMessage">
+            Ready when you are! ♡
+        </p>
+
+        <!-- HOVER CONTROLS -->
+
+        <div class="mini-controls">
+
+            <button id="miniStart" type="button">
+                Start
+            </button>
+
+            <button id="miniReset" type="button">
+                Reset
+            </button>
+
+            <button
+                id="miniFinish"
+                type="button"
+                class="hidden"
+                title="Finish session">
+
+                ✓
+
+            </button>
+
+            <button
+                id="dashboardBtn"
+                type="button"
+                title="Return to dashboard">
+
+                ↗
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="mini.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mochi | Study Companion</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="progress.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="#home" class="logo">🐾 mochi.</a>
+
+        <nav>
+            <a href="#home" class="active">Home</a>
+            <a href="#collections">Collections</a>
+            <a href="#progress">Progress</a>
+            <a href="#about">About</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- HOME -->
+
+        <section class="hero" id="home">
+
+            <p class="subtitle">
+                YOUR LITTLE STUDY COMPANION
+            </p>
+
+            <h1>Let's get things done.</h1>
+
+            <div class="timer-modes">
+
+                <button type="button"
+                        class="mode-btn active"
+                        data-mode="pomodoro">
+                    Pomodoro
+                </button>
+
+                <button type="button"
+                        class="mode-btn"
+                        data-mode="stopwatch">
+                    Stopwatch
+                </button>
+
+                <button type="button"
+                        class="mode-btn"
+                        data-mode="custom">
+                    Custom
+                </button>
+
+            </div>
+
+            <img src="assets/cat-sticker.png"
+                 id="mainCat"
+                 class="cat"
+                 alt="Study companion"
+                 draggable="false">
+
+            <!-- CUSTOM CAT NAME -->
+
+            <p id="mainCatName" class="main-cat-name"></p>
+
+            <p id="message">
+                Ready when you are! ♡
+            </p>
+
+            <div id="sessionStatus">
+                Focus session
+            </div>
+
+            <div id="timer">25:00</div>
+
+            <p id="sessionCount">
+                0 Pomodoros completed
+            </p>
+
+            <!-- POMODORO SETTINGS -->
+
+            <div id="pomodoroSettings"
+                 class="timer-settings">
+
+                <div class="setting-field">
+
+                    <label for="focusMinutes">
+                        Focus (min)
+                    </label>
+
+                    <input id="focusMinutes"
+                           type="number"
+                           min="1"
+                           max="180"
+                           value="25">
+
+                </div>
+
+                <div class="setting-field">
+
+                    <label for="breakMinutes">
+                        Break (min)
+                    </label>
+
+                    <input id="breakMinutes"
+                           type="number"
+                           min="1"
+                           max="60"
+                           value="5">
+
+                </div>
+
+                <div class="setting-field">
+
+                    <label for="longBreakMinutes">
+                        Long break (min)
+                    </label>
+
+                    <input id="longBreakMinutes"
+                           type="number"
+                           min="1"
+                           max="120"
+                           value="15">
+
+                </div>
+
+                <label class="checkbox-setting">
+
+                    <input type="checkbox"
+                           id="longBreakEnabled"
+                           checked>
+
+                    Long break after 4 sessions
+
+                </label>
+
+            </div>
+
+            <!-- CUSTOM SETTINGS -->
+
+            <div id="customSettings"
+                 class="timer-settings hidden">
+
+                <div class="setting-field">
+
+                    <label for="customHours">
+                        Hours
+                    </label>
+
+                    <input type="number"
+                           id="customHours"
+                           min="0"
+                           max="12"
+                           value="0">
+
+                </div>
+
+                <div class="setting-field">
+
+                    <label for="customMinutes">
+                        Minutes
+                    </label>
+
+                    <input type="number"
+                           id="customMinutes"
+                           min="0"
+                           max="59"
+                           value="45">
+
+                </div>
+
+            </div>
+
+            <p id="stopwatchDescription" class="hidden">
+                Study at your own pace. ♡
+            </p>
+
+            <div class="controls">
+
+                <button id="startBtn" type="button">
+                    Start
+                </button>
+
+                <button id="resetBtn" type="button">
+                    Reset
+                </button>
+
+                <button id="finishBtn"
+                        type="button"
+                        class="hidden">
+                    Finish
+                </button>
+
+            </div>
+
+            <button id="desktopBtn"
+                    type="button"
+                    disabled>
+
+                ♡ Switch to Desktop Companion
+
+            </button>
+
+        </section>
+
+        <!-- CAT COLLECTIONS -->
+
+        <section class="collections" id="collections">
+
+            <h2>Find your study companion</h2>
+
+            <p class="section-description">
+                A little personality for every study session.
+            </p>
+
+            <div class="collection-grid">
+
+                <button type="button"
+                        class="collection-card pixel"
+                        data-package="pixel">
+
+                    <img src="assets/pixel/cat1.png"
+                         class="collection-preview"
+                         alt="Pixel Cat"
+                         draggable="false">
+
+                    <h3>Pixel Cats</h3>
+                    <p>Retro and adorable</p>
+                    <small>4 cats</small>
+
+                </button>
+
+                <button type="button"
+                        class="collection-card sticker"
+                        data-package="sticker">
+
+                    <img src="assets/sticker/cat1.png"
+                         class="collection-preview"
+                         alt="Sticker Cat"
+                         draggable="false">
+
+                    <h3>Sticker Cats</h3>
+                    <p>Playful and expressive</p>
+                    <small>4 cats</small>
+
+                </button>
+
+                <button type="button"
+                        class="collection-card kawaii"
+                        data-package="kawaii">
+
+                    <img src="assets/kawaii/cat1.png"
+                         class="collection-preview"
+                         alt="Kawaii Cat"
+                         draggable="false">
+
+                    <h3>Mochi Cats</h3>
+                    <p>Soft and sweet</p>
+                    <small>3 cats</small>
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- STUDY PROGRESS -->
+
+        <section class="progress-section" id="progress">
+
+            <h2>Your study journey</h2>
+
+            <p class="section-description">
+                Little steps make wonderful things happen.
+            </p>
+
+            <!-- STATISTICS CARDS -->
+
+            <div class="stats-grid">
+
+                <article class="stat-card today-card">
+
+                    <span class="stat-icon">◷</span>
+                    <p>Studied today</p>
+                    <h3 id="todayStudy">0m</h3>
+
+                </article>
+
+                <article class="stat-card week-card">
+
+                    <span class="stat-icon">▦</span>
+                    <p>This week</p>
+                    <h3 id="weekStudy">0m</h3>
+
+                </article>
+
+                <article class="stat-card sessions-card">
+
+                    <span class="stat-icon">✓</span>
+                    <p>Completed sessions</p>
+                    <h3 id="completedSessions">0</h3>
+
+                </article>
+
+                <article class="stat-card total-card">
+
+                    <span class="stat-icon">♡</span>
+                    <p>Total study time</p>
+                    <h3 id="totalStudy">0m</h3>
+
+                </article>
+
+            </div>
+
+            <p class="progress-note">
+                Statistics include saved sessions.
+                Finish or reset your current session to record it.
+            </p>
+
+            <!-- STUDY ACTIVITY CHART -->
+
+            <div class="progress-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h3>Study activity</h3>
+
+                        <p id="chartDescription">
+                            Your study time this week
+                        </p>
+
+                    </div>
+
+                    <div class="chart-filters">
+
+                        <button type="button"
+                                class="chart-filter active"
+                                data-period="week">
+                            Week
+                        </button>
+
+                        <button type="button"
+                                class="chart-filter"
+                                data-period="month">
+                            Month
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div id="studyChart"
+                     class="study-chart">
+                </div>
+
+            </div>
+
+            <!-- STUDY MODE BREAKDOWN -->
+
+            <div class="progress-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h3>Study mode breakdown</h3>
+                        <p>How you spend your study time</p>
+
+                    </div>
+
+                </div>
+
+                <div class="breakdown-layout">
+
+                    <div id="modeDonut"
+                         class="mode-donut">
+
+                        <div class="donut-center">
+
+                            <strong id="donutTotal">0m</strong>
+                            <span>Study time</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mode-legend">
+
+                        <div class="legend-row">
+
+                            <span class="legend-dot pomodoro-dot">
+                            </span>
+
+                            <span>Pomodoro</span>
+
+                            <strong id="pomodoroPercent">
+                                0%
+                            </strong>
+
+                        </div>
+
+                        <div class="legend-row">
+
+                            <span class="legend-dot stopwatch-dot">
+                            </span>
+
+                            <span>Stopwatch</span>
+
+                            <strong id="stopwatchPercent">
+                                0%
+                            </strong>
+
+                        </div>
+
+                        <div class="legend-row">
+
+                            <span class="legend-dot custom-dot">
+                            </span>
+
+                            <span>Custom</span>
+
+                            <strong id="customPercent">
+                                0%
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RECENT STUDY SESSIONS -->
+
+            <div class="progress-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h3>Recent study sessions</h3>
+                        <p>Your little accomplishments</p>
+
+                    </div>
+
+                </div>
+
+                <div id="sessionHistory">
+
+                    <div class="empty-history">
+
+                        <span>🐾</span>
+
+                        <h4>Your journey starts here.</h4>
+
+                        <p>
+                            Your recorded study sessions
+                            will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <button id="showHistoryBtn"
+                        type="button"
+                        class="history-button hidden">
+
+                    Show all sessions
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- CAT PACKAGE MODAL -->
+
+    <div id="packageModal" class="package-modal">
+
+        <div class="package-content"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="packageTitle">
+
+            <div class="package-header">
+
+                <h2 id="packageTitle">
+                    Choose your cat
+                </h2>
+
+                <button id="closePackage"
+                        type="button"
+                        aria-label="Close gallery">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <p class="package-description">
+                Choose your little study companion.
+            </p>
+
+            <div id="packageCats" class="package-cats">
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="renderer.js"></script>
+    <script src="progress.js"></script>
+    <script src="about.js"></script>
+    <script src="theme.js"></script>
+
+</body>
+
+</html>
