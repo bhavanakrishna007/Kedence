@@ -13,11 +13,15 @@ Kedence is a customizable Windows desktop study companion that combines producti
 - Offline functionality and local data storage.
 
 **Tech Stack**
+
 Electron · JavaScript · HTML5 · CSS3 · Node.js · JSON
 
 **Run Locally**
+
 npm ci
+
 npm start
 
 **Version**
+
 v1.0.1 | Windows
