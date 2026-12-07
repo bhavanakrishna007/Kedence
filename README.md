@@ -1,4 +1,5 @@
 **Kedence**
+
 Kedence is a customizable Windows desktop study companion that combines productivity timers, floating cat companions, and study analytics to make studying more enjoyable.
 
 **Features**
